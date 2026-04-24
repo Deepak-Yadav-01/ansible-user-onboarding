@@ -1,0 +1,23 @@
+---
+  managed_users:
+    - username: testadmin
+      comment: local test admin
+      shell: /bin/bash
+      groups:
+        - sudo
+        - developers
+      sudo_access: true
+      ssh_public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDemoKeyForDevops1ReplaceMe user@control-node"
+
+  
+    - username: testdev
+      comment: local test dev
+      shell: /bin/bash
+      groups:
+        - developers
+      sudo_access: false
+      ssh_public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDemoKeyForDevops1ReplaceMe user@control-node"
+
+ 
+   
+   

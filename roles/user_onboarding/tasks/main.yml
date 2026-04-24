@@ -1,0 +1,41 @@
+---
+- name: Ensure managed groups exist
+  ansible.builtin.group:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ managed_users | map(attribute='groups') | flatten | unique }}"
+
+- name: Ensure managed users exist
+  ansible.builtin.user:
+    name: "{{ item.username }}"
+    comment: "{{ item.comment | default(item.username) }}"
+    shell: "{{ item.shell | default('/bin/bash') }}"
+    groups: "{{ item.groups | join(',') }}"
+    append: true
+    create_home: true
+    state: present
+  loop: "{{ managed_users }}"
+
+- name: Install authorized SSH keys for managed users
+  ansible.posix.authorized_key:
+    user: "{{ item.username }}"
+    key: "{{ item.ssh_public_key }}"
+    state: present
+  loop: "{{ managed_users }}"
+
+- name: Grant sudo access to privileged users
+  ansible.builtin.template:
+    src: sudoers.j2
+    dest: "/etc/sudoers.d/{{ item.username }}"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: "/usr/sbin/visudo -cf %s"
+  loop: "{{ managed_users | selectattr('sudo_access', 'equalto', true) | list }}"
+
+- name: Remove sudo access for non-privileged users
+  ansible.builtin.file:
+    path: "/etc/sudoers.d/{{ item.username }}"
+    state: absent
+  loop: "{{ managed_users | rejectattr('sudo_access', 'equalto', true) | list }}"
+

@@ -1,0 +1,19 @@
+---
+managed_users:
+  - username: Sandeep
+    comment: Devops Engineer
+    shell: /bin/bash
+    groups:
+      - sudo 
+      - devlopers
+    sudo_access: true
+    ssh_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHcMqEUZEsQJ2/VSBp2aOwjliBHK4XbX6xXJDO/UcFin client@D2X"
+    
+  - username: Neelesh
+    commnet: Application Developer
+    shell: /bin/bash
+    groups:
+      - developers
+    sudo_access: false
+    ssh_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHcMqEUZEsQJ2/VSBp2aOwjliBHK4XbX6xXJDO/UcFin client@D2X"
+

@@ -1,0 +1,12 @@
+---
+- name: Local syntax validation for user onboarding role
+  hosts: linux_servers
+  become: true
+  gather_facts: false
+  vars_files:
+    - group_vars/all.yml
+    - group_vars/local_test.yml
+  tasks:
+    - name: load role for syntax validation
+      ansible.builtin.include_role:
+        name: user_onboarding

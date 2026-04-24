@@ -1,0 +1,9 @@
+---
+- name: Onboard Linux users and harden SSH
+  hosts: linux_servers
+  become: true
+  vars_files:
+    - group_vars/all.yml
+
+  roles:
+    - user_onboarding
